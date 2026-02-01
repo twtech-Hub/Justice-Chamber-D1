@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Areas | Justice Chambers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        law: {
+                            navy: '#0f172a',
+                            gold: '#d4af37',
+                            goldlight: '#f3e5ab',
+                            cream: '#fdfbf7',
+                            gray: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sidebar Active State */
+        .nav-link.active { border-left: 4px solid #d4af37; background-color: #f3e5ab; color: #0f172a; font-weight: bold; padding-left: 1rem; }
+        .nav-link { transition: all 0.3s ease; border-left: 4px solid transparent; }
+        
+        /* Sticky Offset for Header */
+        section { scroll-margin-top: 120px; }
+    </style>
+</head>
+<body class="font-sans text-law-gray bg-law-cream antialiased">
+
+    <nav class="sticky top-0 z-50 bg-law-navy text-white shadow-xl transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 border-2 border-law-gold flex items-center justify-center rounded-sm group-hover:bg-law-gold transition duration-500">
+                    <i class="fa-solid fa-gavel text-2xl text-law-gold group-hover:text-law-navy transition duration-500"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-2xl font-bold tracking-wider leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </div>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-widest uppercase">
+                <li><a href="index.html" class="hover:text-law-gold transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-law-gold transition">The Firm</a></li>
+                <li><a href="attorneys.html" class="hover:text-law-gold transition">Attorneys</a></li>
+                <li><a href="practice.html" class="text-law-gold border-b-2 border-law-gold pb-1">Practice Areas</a></li>
+                <li><a href="results.html" class="hover:text-law-gold transition">Verdicts</a></li>
+                <li><a href="resources.html" class="hover:text-law-gold transition">Resources</a></li>
+                <li><a href="contact.html" class="hover:text-law-gold transition">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="hidden lg:block border border-law-gold text-law-gold px-6 py-3 font-serif italic hover:bg-law-gold hover:text-law-navy transition duration-300">
+                Book Consultation
+            </a>
+            <button class="lg:hidden text-2xl text-law-gold"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-24 px-6 bg-law-navy text-center border-b-8 border-law-gold">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="text-law-gold font-bold uppercase tracking-[0.3em] text-sm block mb-6">Our Expertise</span>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+                Comprehensive Legal <br> Solutions.
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+                Navigating the complex legal framework of Bangladesh requires specialized knowledge. We provide tailored counsel across six key disciplines.
+            </p>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-12 gap-12">
+        
+        <aside class="lg:col-span-3 hidden lg:block">
+            <div class="sticky top-32 bg-white shadow-lg border border-gray-100 p-6 rounded-sm">
+                <h3 class="font-serif text-xl font-bold text-law-navy mb-6 border-b border-law-gold pb-2">Practice Areas</h3>
+                <nav class="space-y-2 flex flex-col">
+                    <a href="#corporate" class="nav-link py-3 px-4 text-sm uppercase tracking-wider text-gray-600 hover:bg-gray-50">Corporate Law</a>
+                    <a href="#land" class="nav-link py-3 px-4 text-sm uppercase tracking-wider text-gray-600 hover:bg-gray-50">Land & Property</a>
+                    <a href="#family" class="nav-link py-3 px-4 text-sm uppercase tracking-wider text-gray-600 hover:bg-gray-50">Family & Divorce</a>
+                    <a href="#criminal" class="nav-link py-3 px-4 text-sm uppercase tracking-wider text-gray-600 hover:bg-gray-50">Criminal Defense</a>
+                    <a href="#writ" class="nav-link py-3 px-4 text-sm uppercase tracking-wider text-gray-600 hover:bg-gray-50">Writ & Constitutional</a>
+                    <a href="#banking" class="nav-link py-3 px-4 text-sm uppercase tracking-wider text-gray-600 hover:bg-gray-50">Banking & Finance</a>
+                </nav>
+                <div class="mt-8 bg-law-navy p-6 text-center text-white">
+                    <p class="font-serif italic text-lg mb-4">"Justice delayed is justice denied."</p>
+                    <a href="contact.html" class="block w-full border border-law-gold text-law-gold py-2 text-xs font-bold uppercase hover:bg-law-gold hover:text-law-navy transition">Get Advice</a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="lg:col-span-9 space-y-24">
+            
+            <section id="corporate" class="practice-section">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fa-solid fa-building text-4xl text-law-gold"></i>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-law-navy">Corporate & Commercial Law</h2>
+                </div>
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    We act as the legal backbone for businesses in Bangladesh. From company formation to complex mergers, we ensure your operations are compliant with RJSC and BIDA regulations.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Company Incorporation (RJSC)</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Trade License & TIN/BIN</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Employment Contracts & Labor Law</li>
+                    </ul>
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Foreign Investment (FDI)</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Dispute Resolution & Arbitration</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Intellectual Property (Trademarks)</li>
+                    </ul>
+                </div>
+                <details class="bg-white border border-gray-200 p-4 cursor-pointer group">
+                    <summary class="font-serif font-bold text-law-navy flex justify-between items-center">
+                        Relevant Statutes & Acts
+                        <i class="fa-solid fa-chevron-down text-sm group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="mt-4 text-sm text-gray-500 space-y-1 pl-4 border-l-2 border-law-gold">
+                        <p>• The Companies Act, 1994</p>
+                        <p>• Bangladesh Labor Act, 2006</p>
+                        <p>• Foreign Exchange Regulation Act, 1947</p>
+                    </div>
+                </details>
+            </section>
+
+            <hr class="border-gray-200">
+
+            <section id="land" class="practice-section">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fa-solid fa-map-location-dot text-4xl text-law-gold"></i>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-law-navy">Land & Property Litigation</h2>
+                </div>
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    Land disputes are the most common source of litigation in Bangladesh. Our team specializes in verifying deeds, resolving ownership conflicts, and handling mutation processes.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Title Verification & Vetting</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Mutation (Namjari) Appeals</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Recovery of Possession</li>
+                    </ul>
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Pre-emption (Agra-Kroy) Suits</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Power of Attorney Disputes</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Heba (Gift) Deed Registration</li>
+                    </ul>
+                </div>
+                <details class="bg-white border border-gray-200 p-4 cursor-pointer group">
+                    <summary class="font-serif font-bold text-law-navy flex justify-between items-center">
+                        Relevant Statutes & Acts
+                        <i class="fa-solid fa-chevron-down text-sm group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="mt-4 text-sm text-gray-500 space-y-1 pl-4 border-l-2 border-law-gold">
+                        <p>• Transfer of Property Act, 1882</p>
+                        <p>• Registration Act, 1908</p>
+                        <p>• State Acquisition and Tenancy Act, 1950</p>
+                    </div>
+                </details>
+            </section>
+
+            <hr class="border-gray-200">
+
+            <section id="family" class="practice-section">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fa-solid fa-hands-holding-child text-4xl text-law-gold"></i>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-law-navy">Family & Divorce Law</h2>
+                </div>
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    We handle sensitive family matters with discretion and empathy. Whether it involves Muslim Family Law Ordinance or Special Marriage Act, we protect your rights and your future.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Divorce & Talak Proceedings</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Dower (Denmohar) Claims</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Child Custody & Guardianship</li>
+                    </ul>
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Inheritance & Succession</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Domestic Violence Protection</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Restitution of Conjugal Rights</li>
+                    </ul>
+                </div>
+                <details class="bg-white border border-gray-200 p-4 cursor-pointer group">
+                    <summary class="font-serif font-bold text-law-navy flex justify-between items-center">
+                        Relevant Statutes & Acts
+                        <i class="fa-solid fa-chevron-down text-sm group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="mt-4 text-sm text-gray-500 space-y-1 pl-4 border-l-2 border-law-gold">
+                        <p>• Muslim Family Laws Ordinance, 1961</p>
+                        <p>• Family Courts Ordinance, 1985</p>
+                        <p>• Guardians and Wards Act, 1890</p>
+                    </div>
+                </details>
+            </section>
+
+            <hr class="border-gray-200">
+
+            <section id="criminal" class="practice-section">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fa-solid fa-handcuffs text-4xl text-law-gold"></i>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-law-navy">Criminal Defense</h2>
+                </div>
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    Facing criminal charges requires immediate and aggressive representation. Our team is experienced in securing bail from the High Court and defending against false allegations.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Anticipatory Bail (High Court)</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Nari O Shishu Nirjaton Case</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Cheque Dishonor (NI Act)</li>
+                    </ul>
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Cyber Security Act Defense</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Fraud & White Collar Crime</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Criminal Appeals</li>
+                    </ul>
+                </div>
+                <details class="bg-white border border-gray-200 p-4 cursor-pointer group">
+                    <summary class="font-serif font-bold text-law-navy flex justify-between items-center">
+                        Relevant Statutes & Acts
+                        <i class="fa-solid fa-chevron-down text-sm group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="mt-4 text-sm text-gray-500 space-y-1 pl-4 border-l-2 border-law-gold">
+                        <p>• The Penal Code, 1860</p>
+                        <p>• Code of Criminal Procedure (CrPC), 1898</p>
+                        <p>• Nari O Shishu Nirjaton Daman Ain, 2000</p>
+                    </div>
+                </details>
+            </section>
+
+            <hr class="border-gray-200">
+
+            <section id="writ" class="practice-section">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fa-solid fa-book-journal-whills text-4xl text-law-gold"></i>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-law-navy">Writ & Constitutional</h2>
+                </div>
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    When fundamental rights are violated by public authorities, we file Writ Petitions in the High Court Division under Article 102 of the Constitution.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Judicial Review</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Public Interest Litigation (PIL)</li>
+                    </ul>
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Habeas Corpus</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Employment Rights Enforcement</li>
+                    </ul>
+                </div>
+            </section>
+
+            <hr class="border-gray-200">
+
+            <section id="banking" class="practice-section">
+                <div class="flex items-center gap-4 mb-6">
+                    <i class="fa-solid fa-coins text-4xl text-law-gold"></i>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-law-navy">Banking & Finance</h2>
+                </div>
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    We represent major banks and financial institutions in Artha Rin Adalat (Money Loan Court) for loan recovery and mortgage execution.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Artha Rin Adalat Suits</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Mortgage Vetting</li>
+                    </ul>
+                    <ul class="space-y-3 text-sm text-law-navy font-bold">
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> Loan Syndication</li>
+                        <li><i class="fa-solid fa-gavel text-law-gold mr-3"></i> NI Act (Cheque) Cases</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <section class="py-24 px-6 bg-law-navy text-white">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <span class="text-law-gold font-bold uppercase tracking-[0.2em] text-sm">Methodology</span>
+            <h2 class="text-4xl font-serif font-bold mt-4">The Litigation Process</h2>
+        </div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
+            <div class="text-center relative">
+                <div class="w-20 h-20 bg-law-gold text-law-navy rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 z-10 relative">1</div>
+                <h4 class="font-serif text-xl font-bold mb-2 text-law-gold">Consultation</h4>
+                <p class="text-sm text-gray-400">Initial meeting to assess merits and review documents.</p>
+                <div class="hidden md:block absolute top-10 left-1/2 w-full h-1 bg-gray-700 -z-0"></div>
+            </div>
+            <div class="text-center relative">
+                <div class="w-20 h-20 bg-white text-law-navy rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 z-10 relative">2</div>
+                <h4 class="font-serif text-xl font-bold mb-2 text-white">Notice</h4>
+                <p class="text-sm text-gray-400">Sending Legal Notice to the opposing party as per law.</p>
+                <div class="hidden md:block absolute top-10 left-1/2 w-full h-1 bg-gray-700 -z-0"></div>
+            </div>
+            <div class="text-center relative">
+                <div class="w-20 h-20 bg-white text-law-navy rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 z-10 relative">3</div>
+                <h4 class="font-serif text-xl font-bold mb-2 text-white">Filing</h4>
+                <p class="text-sm text-gray-400">Drafting and filing the suit/petition in the competent court.</p>
+                <div class="hidden md:block absolute top-10 left-1/2 w-full h-1 bg-gray-700 -z-0"></div>
+            </div>
+            <div class="text-center relative">
+                <div class="w-20 h-20 bg-white text-law-navy rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6 z-10 relative">4</div>
+                <h4 class="font-serif text-xl font-bold mb-2 text-white">Hearing</h4>
+                <p class="text-sm text-gray-400">Arguments, evidence submission, and final verdict.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-gold relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/gplay.png')] opacity-20"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-4xl font-serif font-bold text-law-navy mb-6">Protect Your Rights Today.</h2>
+            <p class="text-law-navy font-bold text-lg mb-8 max-w-xl mx-auto">
+                Delay can be fatal in legal matters. Contact our Banani chambers for an immediate assessment of your situation.
+            </p>
+            <a href="contact.html" class="inline-block bg-law-navy text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-law-navy transition shadow-xl">
+                Schedule Appointment
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-law-navy text-white pt-20 pb-10 px-6 border-t-4 border-law-gold">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-gavel text-3xl text-law-gold"></i>
+                    <h1 class="font-serif text-xl font-bold leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Advocates & Barristers at the Supreme Court of Bangladesh. Delivering justice with integrity since 1998.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Practice Areas</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Corporate Law</a></li>
+                    <li><a href="#" class="hover:text-white transition">Criminal Defense</a></li>
+                    <li><a href="#" class="hover:text-white transition">Family & Divorce</a></li>
+                    <li><a href="#" class="hover:text-white transition">Land & Property</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About The Firm</a></li>
+                    <li><a href="attorneys.html" class="hover:text-white transition">Our Attorneys</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-law-gold"></i>
+                        <span>House 12, Road 5, Block B,<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-law-gold"></i>
+                        <span>+880 1700 000 000</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Justice Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ScrollSpy Implementation
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

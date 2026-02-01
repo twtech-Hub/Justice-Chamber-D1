@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources & Insights | Justice Chambers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        law: {
+                            navy: '#0f172a',
+                            gold: '#d4af37',
+                            goldlight: '#f3e5ab',
+                            cream: '#fdfbf7',
+                            gray: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .resource-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(15, 23, 42, 0.1); border-color: #d4af37; }
+        .resource-card { transition: all 0.3s ease; }
+        
+        /* Category Tab Active State */
+        .tab-btn.active { background-color: #0f172a; color: white; border-color: #0f172a; }
+    </style>
+</head>
+<body class="font-sans text-law-gray bg-law-cream antialiased">
+
+    <nav class="sticky top-0 z-50 bg-law-navy text-white shadow-xl transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 border-2 border-law-gold flex items-center justify-center rounded-sm group-hover:bg-law-gold transition duration-500">
+                    <i class="fa-solid fa-gavel text-2xl text-law-gold group-hover:text-law-navy transition duration-500"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-2xl font-bold tracking-wider leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </div>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-widest uppercase">
+                <li><a href="index.html" class="hover:text-law-gold transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-law-gold transition">The Firm</a></li>
+                <li><a href="attorneys.html" class="hover:text-law-gold transition">Attorneys</a></li>
+                <li><a href="practice.html" class="hover:text-law-gold transition">Practice Areas</a></li>
+                <li><a href="results.html" class="hover:text-law-gold transition">Verdicts</a></li>
+                <li><a href="resources.html" class="text-law-gold border-b-2 border-law-gold pb-1">Resources</a></li>
+                <li><a href="contact.html" class="hover:text-law-gold transition">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="hidden lg:block border border-law-gold text-law-gold px-6 py-3 font-serif italic hover:bg-law-gold hover:text-law-navy transition duration-300">
+                Book Consultation
+            </a>
+            <button class="lg:hidden text-2xl text-law-gold"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-24 px-6 bg-law-navy text-center border-b-8 border-law-gold">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/books.png')]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="text-law-gold font-bold uppercase tracking-[0.3em] text-sm block mb-6">Knowledge Base</span>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+                Understand Your <br> <span class="italic text-law-gold">Rights & Remedies.</span>
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+                Access free legal forms, guides on Bangladeshi law, and expert analysis on recent High Court verdicts.
+            </p>
+            
+            <div class="max-w-xl mx-auto relative">
+                <input type="text" id="resource-search" placeholder="Search for forms, articles, or topics..." class="w-full p-4 pl-12 rounded shadow-lg border-2 border-transparent focus:border-law-gold outline-none text-law-navy" onkeyup="filterResources()">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-5 text-gray-400"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-4">
+            <button onclick="switchTab('all')" class="tab-btn active px-8 py-3 border border-law-navy text-law-navy font-bold uppercase tracking-widest text-sm hover:bg-law-navy hover:text-white transition rounded-sm">All Resources</button>
+            <button onclick="switchTab('forms')" class="tab-btn px-8 py-3 border border-law-navy text-law-navy font-bold uppercase tracking-widest text-sm hover:bg-law-navy hover:text-white transition rounded-sm">Forms & Deeds</button>
+            <button onclick="switchTab('articles')" class="tab-btn px-8 py-3 border border-law-navy text-law-navy font-bold uppercase tracking-widest text-sm hover:bg-law-navy hover:text-white transition rounded-sm">Legal Articles</button>
+            <button onclick="switchTab('glossary')" class="tab-btn px-8 py-3 border border-law-navy text-law-navy font-bold uppercase tracking-widest text-sm hover:bg-law-navy hover:text-white transition rounded-sm">Glossary</button>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-law-cream resource-section" id="sec-forms">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-1 bg-law-gold"></div>
+                <h2 class="text-3xl font-serif font-bold text-law-navy">Downloadable Forms</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="resource-card bg-white p-8 border-t-4 border-law-navy group cursor-pointer searchable-item" data-title="Vakalatnama Form Court">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-file-pdf text-4xl text-red-600"></i>
+                        <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 uppercase">PDF</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-law-navy mb-2">Vakalatnama (High Court)</h3>
+                    <p class="text-sm text-gray-500 mb-6">Standard power of attorney form for appointing a lawyer in the Supreme Court.</p>
+                    <button onclick="downloadFile(this)" class="flex items-center gap-2 text-law-gold font-bold text-xs uppercase tracking-widest group-hover:text-law-navy transition">
+                        <span>Download File</span>
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                </div>
+
+                <div class="resource-card bg-white p-8 border-t-4 border-law-navy group cursor-pointer searchable-item" data-title="House Rent Agreement Bangla">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-file-word text-4xl text-blue-600"></i>
+                        <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 uppercase">DOCX</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-law-navy mb-2">House Rent Agreement</h3>
+                    <p class="text-sm text-gray-500 mb-6">Bilingual (Bangla/English) residential tenancy agreement template compliant with 1991 Act.</p>
+                    <button onclick="downloadFile(this)" class="flex items-center gap-2 text-law-gold font-bold text-xs uppercase tracking-widest group-hover:text-law-navy transition">
+                        <span>Download File</span>
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                </div>
+
+                <div class="resource-card bg-white p-8 border-t-4 border-law-navy group cursor-pointer searchable-item" data-title="Affidavit of Name Change">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-file-word text-4xl text-blue-600"></i>
+                        <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 uppercase">DOCX</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-law-navy mb-2">Affidavit (Name Change)</h3>
+                    <p class="text-sm text-gray-500 mb-6">First Class Magistrate affidavit format for correcting names in NID/Passport.</p>
+                    <button onclick="downloadFile(this)" class="flex items-center gap-2 text-law-gold font-bold text-xs uppercase tracking-widest group-hover:text-law-navy transition">
+                        <span>Download File</span>
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                </div>
+
+                <div class="resource-card bg-white p-8 border-t-4 border-law-navy group cursor-pointer searchable-item" data-title="Trade License Application Form">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-file-pdf text-4xl text-red-600"></i>
+                        <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 uppercase">PDF</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-law-navy mb-2">Trade License Form (K Form)</h3>
+                    <p class="text-sm text-gray-500 mb-6">Official application form for Dhaka North/South City Corporation trade license.</p>
+                    <button onclick="downloadFile(this)" class="flex items-center gap-2 text-law-gold font-bold text-xs uppercase tracking-widest group-hover:text-law-navy transition">
+                        <span>Download File</span>
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                </div>
+
+                <div class="resource-card bg-white p-8 border-t-4 border-law-navy group cursor-pointer searchable-item" data-title="Divorce Notice Talak">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-file-word text-4xl text-blue-600"></i>
+                        <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 uppercase">DOCX</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-law-navy mb-2">Divorce Notice (Talak)</h3>
+                    <p class="text-sm text-gray-500 mb-6">Standard legal notice format for initiating divorce proceedings under Muslim Law.</p>
+                    <button onclick="downloadFile(this)" class="flex items-center gap-2 text-law-gold font-bold text-xs uppercase tracking-widest group-hover:text-law-navy transition">
+                        <span>Download File</span>
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                </div>
+
+                <div class="resource-card bg-white p-8 border-t-4 border-law-navy group cursor-pointer searchable-item" data-title="Employee NDA">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-file-word text-4xl text-blue-600"></i>
+                        <span class="bg-gray-100 text-gray-500 text-xs font-bold px-2 py-1 uppercase">DOCX</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-law-navy mb-2">Employee NDA</h3>
+                    <p class="text-sm text-gray-500 mb-6">Non-Disclosure Agreement for corporate employees in Bangladesh.</p>
+                    <button onclick="downloadFile(this)" class="flex items-center gap-2 text-law-gold font-bold text-xs uppercase tracking-widest group-hover:text-law-navy transition">
+                        <span>Download File</span>
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white resource-section" id="sec-articles">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-1 bg-law-gold"></div>
+                <h2 class="text-3xl font-serif font-bold text-law-navy">Expert Analysis</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <article class="group cursor-pointer searchable-item" data-title="Land Mutation Namjari Process">
+                    <div class="h-64 overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-law-navy text-white px-3 py-1 text-xs font-bold uppercase">Land Law</div>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">The Complete Guide to Land Mutation (Namjari) in 2026</h3>
+                    <p class="text-gray-600 mb-4 line-clamp-2">Understanding the new digital mutation system introduced by the Ministry of Land. How to check your Khatian status online.</p>
+                    <div class="flex items-center text-xs text-gray-400 font-bold uppercase tracking-widest">
+                        <span>By Adv. Karim Uddin</span>
+                        <span class="mx-2">•</span>
+                        <span>Oct 15, 2025</span>
+                    </div>
+                </article>
+
+                <article class="group cursor-pointer searchable-item" data-title="Digital Security Act Bail Cyber Crime">
+                    <div class="h-64 overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-law-navy text-white px-3 py-1 text-xs font-bold uppercase">Criminal Law</div>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">Navigating the Cyber Security Act 2023</h3>
+                    <p class="text-gray-600 mb-4 line-clamp-2">Key differences between the old DSA and the new CSA. What constitutes a bailable vs non-bailable offense.</p>
+                    <div class="flex items-center text-xs text-gray-400 font-bold uppercase tracking-widest">
+                        <span>By Adv. Tanvir Hasan</span>
+                        <span class="mx-2">•</span>
+                        <span>Sep 22, 2025</span>
+                    </div>
+                </article>
+
+                <article class="group cursor-pointer searchable-item" data-title="RJSC Company Registration Cost">
+                    <div class="h-64 overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-law-navy text-white px-3 py-1 text-xs font-bold uppercase">Corporate</div>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">Step-by-Step Company Formation via RJSC</h3>
+                    <p class="text-gray-600 mb-4 line-clamp-2">A practical guide to registering a Private Limited Company. Name clearance, MOA/AOA drafting, and fee structures.</p>
+                    <div class="flex items-center text-xs text-gray-400 font-bold uppercase tracking-widest">
+                        <span>By Barrister Kamal</span>
+                        <span class="mx-2">•</span>
+                        <span>Aug 10, 2025</span>
+                    </div>
+                </article>
+
+                <article class="group cursor-pointer searchable-item" data-title="Divorce Law Muslim Family Ordinance">
+                    <div class="h-64 overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1633613286991-611fe299c4be?q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div class="absolute top-4 left-4 bg-law-navy text-white px-3 py-1 text-xs font-bold uppercase">Family Law</div>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">Divorce Procedures under Muslim Law</h3>
+                    <p class="text-gray-600 mb-4 line-clamp-2">The legal validity of verbal Talak versus written notice. How arbitration councils function in Dhaka city corporations.</p>
+                    <div class="flex items-center text-xs text-gray-400 font-bold uppercase tracking-widest">
+                        <span>By Adv. Salma Khatun</span>
+                        <span class="mx-2">•</span>
+                        <span>July 05, 2025</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-law-navy text-white resource-section" id="sec-glossary">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold text-law-gold">Legal Glossary</h2>
+                <p class="text-gray-400 mt-2">Common terms used in Bangladeshi courts.</p>
+            </div>
+
+            <div class="space-y-4">
+                <details class="group border border-gray-700 p-4 rounded bg-law-navy hover:bg-gray-800 transition cursor-pointer searchable-item" data-title="Decree">
+                    <summary class="flex justify-between items-center font-bold text-law-gold">
+                        Decree (Dikri)
+                        <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                    </summary>
+                    <p class="text-sm text-gray-300 mt-4 leading-relaxed pl-4 border-l-2 border-gray-500">The formal expression of an adjudication which conclusively determines the rights of the parties. It is the final order of the court in a civil suit.</p>
+                </details>
+
+                <details class="group border border-gray-700 p-4 rounded bg-law-navy hover:bg-gray-800 transition cursor-pointer searchable-item" data-title="Bail Jamin">
+                    <summary class="flex justify-between items-center font-bold text-law-gold">
+                        Bail (Jamin)
+                        <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                    </summary>
+                    <p class="text-sm text-gray-300 mt-4 leading-relaxed pl-4 border-l-2 border-gray-500">The temporary release of an accused person awaiting trial, typically on condition that a sum of money guarantees their appearance in court.</p>
+                </details>
+
+                <details class="group border border-gray-700 p-4 rounded bg-law-navy hover:bg-gray-800 transition cursor-pointer searchable-item" data-title="Writ Petition">
+                    <summary class="flex justify-between items-center font-bold text-law-gold">
+                        Writ Petition
+                        <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                    </summary>
+                    <p class="text-sm text-gray-300 mt-4 leading-relaxed pl-4 border-l-2 border-gray-500">A formal written order issued by the High Court Division under Article 102 of the Constitution to enforce fundamental rights or correct legal errors.</p>
+                </details>
+
+                <details class="group border border-gray-700 p-4 rounded bg-law-navy hover:bg-gray-800 transition cursor-pointer searchable-item" data-title="Mutation Namjari">
+                    <summary class="flex justify-between items-center font-bold text-law-gold">
+                        Mutation (Namjari)
+                        <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                    </summary>
+                    <p class="text-sm text-gray-300 mt-4 leading-relaxed pl-4 border-l-2 border-gray-500">The process of updating the government's land records (Khatian) to reflect a change in ownership due to sale, inheritance, or gift.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-gold relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <i class="fa-solid fa-envelope-open-text text-4xl text-law-navy mb-6"></i>
+            <h2 class="text-3xl font-serif font-bold text-law-navy mb-4">Stay Informed.</h2>
+            <p class="text-law-navy mb-8 font-bold">Get weekly updates on High Court verdicts and legal amendments relevant to your business.</p>
+            <form class="flex flex-col md:flex-row gap-4">
+                <input type="email" placeholder="Your Email Address" class="w-full p-4 rounded shadow outline-none text-law-navy">
+                <button class="bg-law-navy text-white px-8 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-law-navy transition shadow-xl whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-xs text-law-navy mt-4 opacity-70">No spam. Only critical legal updates.</p>
+        </div>
+    </section>
+
+    <footer class="bg-law-navy text-white pt-20 pb-10 px-6 border-t-4 border-law-gold">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-gavel text-3xl text-law-gold"></i>
+                    <h1 class="font-serif text-xl font-bold leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Advocates & Barristers at the Supreme Court of Bangladesh. Delivering justice with integrity since 1998.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Practice Areas</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Corporate Law</a></li>
+                    <li><a href="#" class="hover:text-white transition">Criminal Defense</a></li>
+                    <li><a href="#" class="hover:text-white transition">Family & Divorce</a></li>
+                    <li><a href="#" class="hover:text-white transition">Land & Property</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About The Firm</a></li>
+                    <li><a href="attorneys.html" class="hover:text-white transition">Our Attorneys</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-law-gold"></i>
+                        <span>House 12, Road 5, Block B,<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-law-gold"></i>
+                        <span>+880 1700 000 000</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Justice Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Tab Switcher
+        function switchTab(tabId) {
+            // Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('bg-transparent', 'text-law-navy');
+            });
+            event.target.classList.add('active');
+            event.target.classList.remove('bg-transparent', 'text-law-navy');
+
+            // Sections
+            const sections = document.querySelectorAll('.resource-section');
+            sections.forEach(sec => sec.style.display = 'none');
+
+            if (tabId === 'all') {
+                sections.forEach(sec => sec.style.display = 'block');
+            } else {
+                document.getElementById('sec-' + tabId).style.display = 'block';
+            }
+        }
+
+        // 2. Search Function
+        function filterResources() {
+            const input = document.getElementById('resource-search').value.toLowerCase();
+            const items = document.querySelectorAll('.searchable-item');
+
+            items.forEach(item => {
+                const title = item.getAttribute('data-title').toLowerCase();
+                const text = item.innerText.toLowerCase();
+                
+                if (title.includes(input) || text.includes(input)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Download Simulator
+        function downloadFile(btn) {
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Downloading...';
+            btn.classList.add('opacity-75', 'cursor-wait');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Complete';
+                btn.classList.remove('opacity-75', 'cursor-wait', 'text-law-gold');
+                btn.classList.add('text-green-600');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.classList.remove('text-green-600');
+                    btn.classList.add('text-law-gold');
+                }, 2000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

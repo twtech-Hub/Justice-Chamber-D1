@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Attorneys | Justice Chambers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        law: {
+                            navy: '#0f172a',
+                            gold: '#d4af37',
+                            goldlight: '#f3e5ab',
+                            cream: '#fdfbf7',
+                            gray: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #d4af37 100%); }
+        
+        /* Profile Image Hover Effect */
+        .attorney-card:hover .attorney-img { transform: scale(1.05); filter: grayscale(0%); }
+        .attorney-img { filter: grayscale(100%); transition: all 0.5s ease; }
+        
+        /* Modal Animation */
+        #profile-modal { transition: opacity 0.3s ease; }
+        #profile-modal.hidden { opacity: 0; pointer-events: none; }
+        #profile-modal.flex { opacity: 1; pointer-events: auto; }
+
+        .filter-btn.active { background-color: #d4af37; color: #0f172a; border-color: #d4af37; }
+    </style>
+</head>
+<body class="font-sans text-law-gray bg-law-cream antialiased">
+
+    <nav class="sticky top-0 z-50 bg-law-navy text-white shadow-xl transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 border-2 border-law-gold flex items-center justify-center rounded-sm group-hover:bg-law-gold transition duration-500">
+                    <i class="fa-solid fa-gavel text-2xl text-law-gold group-hover:text-law-navy transition duration-500"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-2xl font-bold tracking-wider leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </div>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-widest uppercase">
+                <li><a href="index.html" class="hover:text-law-gold transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-law-gold transition">The Firm</a></li>
+                <li><a href="attorneys.html" class="text-law-gold border-b-2 border-law-gold pb-1">Attorneys</a></li>
+                <li><a href="practice.html" class="hover:text-law-gold transition">Practice Areas</a></li>
+                <li><a href="results.html" class="hover:text-law-gold transition">Verdicts</a></li>
+                <li><a href="resources.html" class="hover:text-law-gold transition">Resources</a></li>
+                <li><a href="contact.html" class="hover:text-law-gold transition">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="hidden lg:block border border-law-gold text-law-gold px-6 py-3 font-serif italic hover:bg-law-gold hover:text-law-navy transition duration-300">
+                Book Consultation
+            </a>
+            <button class="lg:hidden text-2xl text-law-gold"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-32 px-6 bg-law-navy text-center border-b-8 border-law-gold">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/leather.png')]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="text-law-gold font-bold uppercase tracking-[0.3em] text-sm block mb-6">Supreme Court of Bangladesh</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-8 leading-tight">
+                Our Legal <br> <span class="italic text-law-gold">Luminaries.</span>
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+                A team of seasoned Barristers and Advocates dedicated to protecting your interests. We combine academic excellence with courtroom aggression.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white relative">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+                <div class="absolute -inset-4 border-2 border-law-gold opacity-50 group-hover:opacity-100 transition duration-500"></div>
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-auto shadow-2xl relative z-10 grayscale hover:grayscale-0 transition duration-700">
+                <div class="absolute bottom-10 left-10 z-20 bg-law-navy text-white p-6 border-l-4 border-law-gold">
+                    <p class="font-serif text-2xl font-bold">Barrister Rafiqul Islam</p>
+                    <p class="text-law-gold uppercase tracking-widest text-xs mt-1">Managing Partner</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-4xl font-serif font-bold text-law-navy mb-6">A Legacy of Leadership</h2>
+                <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                    "Law is not just about rules; it is about strategy. In the complex legal landscape of Bangladesh, you need a navigator who understands both the text of the law and the pulse of the court."
+                </p>
+                <div class="space-y-4 mb-10">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-graduation-cap text-law-gold text-xl"></i>
+                        <span class="font-bold text-law-navy">Bar-at-Law, Lincoln's Inn (UK)</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-scale-balanced text-law-gold text-xl"></i>
+                        <span class="font-bold text-law-navy">Senior Advocate, Supreme Court</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-award text-law-gold text-xl"></i>
+                        <span class="font-bold text-law-navy">25+ Years Experience</span>
+                    </div>
+                </div>
+                <button onclick="openProfile('rafiq')" class="bg-law-navy text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-law-gold hover:text-law-navy transition duration-300">
+                    View Full Profile
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 px-6 bg-law-cream border-y border-gray-200 sticky top-24 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="filterAttorneys('all')" class="filter-btn active px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">All</button>
+                <button onclick="filterAttorneys('partners')" class="filter-btn px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">Partners</button>
+                <button onclick="filterAttorneys('criminal')" class="filter-btn px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">Criminal</button>
+                <button onclick="filterAttorneys('corporate')" class="filter-btn px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">Corporate</button>
+                <button onclick="filterAttorneys('family')" class="filter-btn px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">Family</button>
+            </div>
+            <div class="relative w-full md:w-64">
+                <input type="text" id="search-input" placeholder="Search Lawyer..." class="w-full pl-4 pr-10 py-2 border border-gray-300 bg-white focus:outline-none focus:border-law-gold" onkeyup="searchAttorneys()">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-3 text-gray-400"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-law-gold font-bold uppercase tracking-[0.2em] text-sm">The Pillars</span>
+                <h2 class="text-4xl font-serif font-bold text-law-navy mt-4">Senior Partners</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12" id="partners-grid">
+                <div class="attorney-card group cursor-pointer partners family" onclick="openProfile('salma')">
+                    <div class="overflow-hidden border-b-4 border-law-gold">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="attorney-img w-full h-[400px] object-cover">
+                    </div>
+                    <div class="pt-6 text-center">
+                        <h3 class="text-2xl font-serif font-bold text-law-navy group-hover:text-law-gold transition">Adv. Salma Khatun</h3>
+                        <p class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-4">Family & Divorce Law</p>
+                        <div class="w-12 h-1 bg-gray-200 mx-auto group-hover:bg-law-gold transition duration-500"></div>
+                        <p class="mt-4 text-gray-600 text-sm px-4">LL.M (Dhaka University). Advocate, Supreme Court of Bangladesh.</p>
+                    </div>
+                </div>
+
+                <div class="attorney-card group cursor-pointer partners corporate" onclick="openProfile('kamal')">
+                    <div class="overflow-hidden border-b-4 border-law-gold">
+                        <img src="https://randomuser.me/api/portraits/men/85.jpg" class="attorney-img w-full h-[400px] object-cover">
+                    </div>
+                    <div class="pt-6 text-center">
+                        <h3 class="text-2xl font-serif font-bold text-law-navy group-hover:text-law-gold transition">Barrister Kamal Hossain</h3>
+                        <p class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-4">Corporate & Banking</p>
+                        <div class="w-12 h-1 bg-gray-200 mx-auto group-hover:bg-law-gold transition duration-500"></div>
+                        <p class="mt-4 text-gray-600 text-sm px-4">Bar-at-Law (Hon'ble Society of Gray's Inn). Specialist in M&A.</p>
+                    </div>
+                </div>
+
+                <div class="attorney-card group cursor-pointer partners criminal" onclick="openProfile('tanvir')">
+                    <div class="overflow-hidden border-b-4 border-law-gold">
+                        <img src="https://randomuser.me/api/portraits/men/86.jpg" class="attorney-img w-full h-[400px] object-cover">
+                    </div>
+                    <div class="pt-6 text-center">
+                        <h3 class="text-2xl font-serif font-bold text-law-navy group-hover:text-law-gold transition">Adv. Tanvir Hasan</h3>
+                        <p class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-4">Criminal Defense</p>
+                        <div class="w-12 h-1 bg-gray-200 mx-auto group-hover:bg-law-gold transition duration-500"></div>
+                        <p class="mt-4 text-gray-600 text-sm px-4">LL.B (Hons), London. Expert in Cyber Security Act cases.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-cream border-t border-gray-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-law-gold font-bold uppercase tracking-[0.2em] text-sm">The Future</span>
+                <h2 class="text-4xl font-serif font-bold text-law-navy mt-4">Associates</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8" id="associates-grid">
+                <div class="bg-white p-6 shadow-md hover:shadow-xl transition group corporate cursor-pointer" onclick="openProfile('nusrat')">
+                    <div class="w-24 h-24 mx-auto overflow-hidden rounded-full border-2 border-gray-200 mb-4 group-hover:border-law-gold transition">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-serif font-bold text-lg text-law-navy">Adv. Nusrat Jahan</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">Corporate Law</p>
+                        <a href="#" class="text-law-gold text-xs font-bold">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 shadow-md hover:shadow-xl transition group family cursor-pointer" onclick="openProfile('karim')">
+                    <div class="w-24 h-24 mx-auto overflow-hidden rounded-full border-2 border-gray-200 mb-4 group-hover:border-law-gold transition">
+                        <img src="https://randomuser.me/api/portraits/men/11.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-serif font-bold text-lg text-law-navy">Adv. Karim Uddin</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">Land & Property</p>
+                        <a href="#" class="text-law-gold text-xs font-bold">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 shadow-md hover:shadow-xl transition group criminal cursor-pointer" onclick="openProfile('farah')">
+                    <div class="w-24 h-24 mx-auto overflow-hidden rounded-full border-2 border-gray-200 mb-4 group-hover:border-law-gold transition">
+                        <img src="https://randomuser.me/api/portraits/women/22.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-serif font-bold text-lg text-law-navy">Adv. Farah Khan</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">Litigation</p>
+                        <a href="#" class="text-law-gold text-xs font-bold">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 shadow-md hover:shadow-xl transition group corporate cursor-pointer" onclick="openProfile('saif')">
+                    <div class="w-24 h-24 mx-auto overflow-hidden rounded-full border-2 border-gray-200 mb-4 group-hover:border-law-gold transition">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-serif font-bold text-lg text-law-navy">Adv. Saif Ahmed</h4>
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">Taxation</p>
+                        <a href="#" class="text-law-gold text-xs font-bold">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-law-navy text-white border-y-4 border-law-gold">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-12 text-center divide-x-0 md:divide-x divide-gray-700">
+            <div class="px-8">
+                <i class="fa-solid fa-university text-4xl text-law-gold mb-4"></i>
+                <p class="font-serif text-2xl font-bold">Lincoln's Inn</p>
+                <p class="text-gray-400 text-xs uppercase tracking-widest mt-1">4 Barristers</p>
+            </div>
+            <div class="px-8">
+                <i class="fa-solid fa-graduation-cap text-4xl text-law-gold mb-4"></i>
+                <p class="font-serif text-2xl font-bold">Dhaka University</p>
+                <p class="text-gray-400 text-xs uppercase tracking-widest mt-1">8 Alumni</p>
+            </div>
+            <div class="px-8">
+                <i class="fa-solid fa-scale-balanced text-4xl text-law-gold mb-4"></i>
+                <p class="font-serif text-2xl font-bold">Supreme Court</p>
+                <p class="text-gray-400 text-xs uppercase tracking-widest mt-1">12 Members</p>
+            </div>
+            <div class="px-8">
+                <i class="fa-solid fa-gavel text-4xl text-law-gold mb-4"></i>
+                <p class="font-serif text-2xl font-bold">Dhaka Bar</p>
+                <p class="text-gray-400 text-xs uppercase tracking-widest mt-1">All Associates</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl font-serif font-bold text-law-navy mb-12">The Engines of Efficiency</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 border border-gray-100 hover:border-law-gold transition bg-gray-50">
+                    <h4 class="font-bold text-law-navy">Paralegal Team</h4>
+                    <p class="text-sm text-gray-500 mt-2">Dedicated research assistants handling case documentation and court filings.</p>
+                </div>
+                <div class="p-6 border border-gray-100 hover:border-law-gold transition bg-gray-50">
+                    <h4 class="font-bold text-law-navy">Clerks</h4>
+                    <p class="text-sm text-gray-500 mt-2">Experienced court clerks ensuring dates and schedules are meticulously managed.</p>
+                </div>
+                <div class="p-6 border border-gray-100 hover:border-law-gold transition bg-gray-50">
+                    <h4 class="font-bold text-law-navy">Client Relations</h4>
+                    <p class="text-sm text-gray-500 mt-2">Professional communication team to keep you updated on your case status.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-law-gold relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-law-navy mb-6">Join The Chambers</h2>
+            <p class="text-law-navy font-bold text-lg mb-8 max-w-xl mx-auto">
+                We are always looking for pupilage applicants and junior associates with a hunger for justice and academic excellence.
+            </p>
+            <a href="contact.html" class="inline-block bg-law-navy text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-law-navy transition shadow-xl">
+                Apply for Pupilage
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <h2 class="text-3xl font-serif font-bold text-center mb-12 text-law-navy">Hiring FAQs</h2>
+            <details class="group bg-law-cream p-6 border-l-4 border-law-gold cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-law-navy">
+                    How do I choose the right attorney?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-gray-600 mt-4 leading-relaxed">It depends on your case type. For company matters, Barrister Kamal is ideal. For family disputes, Adv. Salma is the specialist. You can schedule a general consultation first.</p>
+            </details>
+            <details class="group bg-law-cream p-6 border-l-4 border-law-gold cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-law-navy">
+                    Do partners handle cases directly?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-gray-600 mt-4 leading-relaxed">Yes. Unlike other firms, our Partners lead every strategy session and appear in court for hearings. Associates assist with research and drafting.</p>
+            </details>
+            <details class="group bg-law-cream p-6 border-l-4 border-law-gold cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-law-navy">
+                    Can I consult via Zoom?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-gray-600 mt-4 leading-relaxed">Yes, we offer video consultations for international clients and those unable to visit our Banani office.</p>
+            </details>
+        </div>
+    </section>
+
+    <footer class="bg-law-navy text-white pt-20 pb-10 px-6 border-t-4 border-law-gold">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-gavel text-3xl text-law-gold"></i>
+                    <h1 class="font-serif text-xl font-bold leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Advocates & Barristers at the Supreme Court of Bangladesh. Delivering justice with integrity since 1998.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Practice Areas</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Corporate Law</a></li>
+                    <li><a href="#" class="hover:text-white transition">Criminal Defense</a></li>
+                    <li><a href="#" class="hover:text-white transition">Family & Divorce</a></li>
+                    <li><a href="#" class="hover:text-white transition">Land & Property</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About The Firm</a></li>
+                    <li><a href="attorneys.html" class="hover:text-white transition">Our Attorneys</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-law-gold"></i>
+                        <span>House 12, Road 5, Block B,<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-law-gold"></i>
+                        <span>+880 1700 000 000</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Justice Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="profile-modal" class="hidden fixed inset-0 bg-law-navy/90 z-[60] items-center justify-center p-4 backdrop-blur-sm" onclick="closeProfile()">
+        <div class="bg-white max-w-4xl w-full flex flex-col md:flex-row rounded overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeProfile()" class="absolute top-4 right-4 text-gray-400 hover:text-red-600 z-50"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            
+            <div class="md:w-1/3 h-64 md:h-auto relative">
+                <img id="modal-img" src="" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-law-navy/20"></div>
+            </div>
+            
+            <div class="md:w-2/3 p-8 md:p-12 overflow-y-auto max-h-[80vh]">
+                <h2 id="modal-name" class="text-3xl font-serif font-bold text-law-navy mb-2">Name</h2>
+                <p id="modal-role" class="text-law-gold font-bold uppercase tracking-widest text-sm mb-6">Role</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-law-navy border-b border-gray-200 pb-2 mb-2">Education & Bar Admission</h4>
+                        <ul id="modal-edu" class="list-disc pl-5 text-sm text-gray-600 space-y-1"></ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-law-navy border-b border-gray-200 pb-2 mb-2">Specializations</h4>
+                        <p id="modal-specs" class="text-sm text-gray-600"></p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-law-navy border-b border-gray-200 pb-2 mb-2">Bio</h4>
+                        <p id="modal-bio" class="text-sm text-gray-600 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-200 flex justify-between items-center">
+                    <div class="flex gap-4">
+                        <a href="#" class="text-law-navy hover:text-law-gold"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-law-navy hover:text-law-gold"><i class="fa-solid fa-envelope text-xl"></i></a>
+                    </div>
+                    <a href="contact.html" class="bg-law-navy text-white px-6 py-2 text-xs font-bold uppercase hover:bg-law-gold transition">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Attorney Data
+        const lawyers = {
+            rafiq: {
+                name: "Barrister Rafiqul Islam",
+                role: "Managing Partner",
+                img: "https://randomuser.me/api/portraits/men/32.jpg",
+                edu: ["Bar-at-Law, Lincoln's Inn (UK)", "PGDL, City University London", "Advocate, Appellate Division, Supreme Court"],
+                specs: "Constitutional Law, Criminal Defense, White Collar Crime",
+                bio: "Barrister Rafiqul Islam is the founder of Justice Chambers. With over 25 years of experience, he has represented high-profile clients in landmark constitutional cases. He is known for his strategic litigation style."
+            },
+            salma: {
+                name: "Advocate Salma Khatun",
+                role: "Senior Partner",
+                img: "https://randomuser.me/api/portraits/women/44.jpg",
+                edu: ["LL.M (1st Class), University of Dhaka", "LL.B (Hon's), University of Dhaka", "Advocate, High Court Division"],
+                specs: "Family Law, Divorce, Child Custody, Inheritance",
+                bio: "Advocate Salma leads the Family Law division. She brings a compassionate yet firm approach to sensitive domestic matters, ensuring fair settlements in divorce and custody battles."
+            },
+            kamal: {
+                name: "Barrister Kamal Hossain",
+                role: "Partner",
+                img: "https://randomuser.me/api/portraits/men/85.jpg",
+                edu: ["Bar-at-Law, Gray's Inn", "LL.M, University of Manchester", "Member, Dhaka Bar Association"],
+                specs: "Banking Law, M&A, Corporate Compliance",
+                bio: "Specializing in the financial sector, Kamal advises three major private banks in Bangladesh on regulatory compliance and loan recovery suits."
+            },
+            tanvir: {
+                name: "Advocate Tanvir Hasan",
+                role: "Senior Associate",
+                img: "https://randomuser.me/api/portraits/men/86.jpg",
+                edu: ["LL.B (Hon's), London", "Advocate, District Court Dhaka"],
+                specs: "Criminal Defense, Cyber Security Act",
+                bio: "Tanvir is a rising star in criminal defense, specializing in bail hearings and cases filed under the Digital Security Act. He is known for his rapid response to urgent legal crises."
+            },
+            nusrat: {
+                name: "Adv. Nusrat Jahan",
+                role: "Associate",
+                img: "https://randomuser.me/api/portraits/women/65.jpg",
+                edu: ["LL.B, BRAC University"],
+                specs: "Corporate Law, Contract Drafting",
+                bio: "Nusrat handles contract vetting and RJSC registrations for the firm's startup clients."
+            },
+            karim: {
+                name: "Adv. Karim Uddin",
+                role: "Associate",
+                img: "https://randomuser.me/api/portraits/men/11.jpg",
+                edu: ["LL.B, Jagannath University"],
+                specs: "Land Law, Property Registration",
+                bio: "Karim specializes in land mutation and verifying deeds for property transactions in Dhaka."
+            },
+            farah: {
+                name: "Adv. Farah Khan",
+                role: "Associate",
+                img: "https://randomuser.me/api/portraits/women/22.jpg",
+                edu: ["LL.B, North South University"],
+                specs: "Civil Litigation",
+                bio: "Farah assists senior partners in civil suits involving breach of contract and damages."
+            },
+            saif: {
+                name: "Adv. Saif Ahmed",
+                role: "Associate",
+                img: "https://randomuser.me/api/portraits/men/45.jpg",
+                edu: ["LL.B, Eastern University"],
+                specs: "Taxation, VAT",
+                bio: "Saif handles income tax filings and VAT compliance for corporate clients."
+            }
+        };
+
+        // 1. Open Profile Modal
+        function openProfile(id) {
+            const data = lawyers[id];
+            document.getElementById('modal-name').innerText = data.name;
+            document.getElementById('modal-role').innerText = data.role;
+            document.getElementById('modal-img').src = data.img;
+            document.getElementById('modal-bio').innerText = data.bio;
+            document.getElementById('modal-specs').innerText = data.specs;
+            
+            const eduList = document.getElementById('modal-edu');
+            eduList.innerHTML = '';
+            data.edu.forEach(item => {
+                const li = document.createElement('li');
+                li.innerText = item;
+                eduList.appendChild(li);
+            });
+
+            document.getElementById('profile-modal').classList.remove('hidden');
+            document.getElementById('profile-modal').classList.add('flex');
+        }
+
+        function closeProfile() {
+            document.getElementById('profile-modal').classList.add('hidden');
+            document.getElementById('profile-modal').classList.remove('flex');
+        }
+
+        // 2. Filter Logic
+        function filterAttorneys(cat) {
+            // Buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-law-navy', 'text-white');
+                btn.classList.add('text-law-navy');
+            });
+            event.target.classList.add('active', 'bg-law-navy', 'text-white');
+
+            // Cards
+            const cards = document.querySelectorAll('.attorney-card, #associates-grid > div');
+            cards.forEach(card => {
+                if (cat === 'all' || card.classList.contains(cat)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Search Logic
+        function searchAttorneys() {
+            const input = document.getElementById('search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('.attorney-card, #associates-grid > div');
+            
+            cards.forEach(card => {
+                const name = card.querySelector('h3, h4').innerText.toLowerCase();
+                if (name.includes(input)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

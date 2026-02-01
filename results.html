@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdicts & Results | Justice Chambers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        law: {
+                            navy: '#0f172a',
+                            gold: '#d4af37',
+                            goldlight: '#f3e5ab',
+                            cream: '#fdfbf7',
+                            gray: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .filter-btn.active { background-color: #0f172a; color: #d4af37; border-color: #0f172a; }
+        
+        /* Case Card Hover */
+        .case-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .case-card { transition: all 0.3s ease; }
+
+        /* Modal */
+        #verdict-modal { transition: opacity 0.3s ease; }
+        #verdict-modal.hidden { opacity: 0; pointer-events: none; }
+        #verdict-modal.flex { opacity: 1; pointer-events: auto; }
+    </style>
+</head>
+<body class="font-sans text-law-gray bg-law-cream antialiased">
+
+    <nav class="sticky top-0 z-50 bg-law-navy text-white shadow-xl transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 border-2 border-law-gold flex items-center justify-center rounded-sm group-hover:bg-law-gold transition duration-500">
+                    <i class="fa-solid fa-gavel text-2xl text-law-gold group-hover:text-law-navy transition duration-500"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-2xl font-bold tracking-wider leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </div>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-widest uppercase">
+                <li><a href="index.html" class="hover:text-law-gold transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-law-gold transition">The Firm</a></li>
+                <li><a href="attorneys.html" class="hover:text-law-gold transition">Attorneys</a></li>
+                <li><a href="practice.html" class="hover:text-law-gold transition">Practice Areas</a></li>
+                <li><a href="results.html" class="text-law-gold border-b-2 border-law-gold pb-1">Verdicts</a></li>
+                <li><a href="resources.html" class="hover:text-law-gold transition">Resources</a></li>
+                <li><a href="contact.html" class="hover:text-law-gold transition">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="hidden lg:block border border-law-gold text-law-gold px-6 py-3 font-serif italic hover:bg-law-gold hover:text-law-navy transition duration-300">
+                Book Consultation
+            </a>
+            <button class="lg:hidden text-2xl text-law-gold"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-24 px-6 bg-law-navy text-center border-b-8 border-law-gold">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/dark-leather.png')]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="text-law-gold font-bold uppercase tracking-[0.3em] text-sm block mb-6">Proven Success</span>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+                The Verdicts <br> <span class="italic text-law-gold">Speak For Us.</span>
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+                We measure our success not by the number of cases filed, but by the favorable outcomes secured for our clients.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-100">
+            <div>
+                <p class="text-4xl font-serif font-bold text-law-navy counter" data-target="98">0</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-law-gold mt-2">Success Rate %</p>
+            </div>
+            <div>
+                <p class="text-4xl font-serif font-bold text-law-navy counter" data-target="500">0</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-law-gold mt-2">Crore BDT Recovered</p>
+            </div>
+            <div>
+                <p class="text-4xl font-serif font-bold text-law-navy counter" data-target="1500">0</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-law-gold mt-2">Cases Closed</p>
+            </div>
+            <div>
+                <p class="text-4xl font-serif font-bold text-law-navy counter" data-target="50">0</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-law-gold mt-2">Corporate Retainers</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-cream">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="filterCases('all')" class="filter-btn active px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">All Verdicts</button>
+                <button onclick="filterCases('corporate')" class="filter-btn px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">Corporate</button>
+                <button onclick="filterCases('land')" class="filter-btn px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">Land Dispute</button>
+                <button onclick="filterCases('criminal')" class="filter-btn px-6 py-2 border border-law-navy text-law-navy text-sm font-bold uppercase tracking-widest hover:bg-law-navy hover:text-white transition">Criminal</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="case-grid">
+                
+                <div class="case-card bg-white p-8 shadow-md border-t-4 border-law-gold cursor-pointer corporate group" onclick="openVerdict('bank')">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 text-xs font-bold uppercase tracking-wide">Case #4509</span>
+                        <span class="text-law-navy font-bold text-xs uppercase">Dec 2025</span>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">City Bank vs. Defaulter</h3>
+                    <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                        Successfully recovered 25 Crore BDT in a loan default case. High Court Division upheld the Artha Rin Adalat decree.
+                    </p>
+                    <div class="border-t border-gray-100 pt-4 flex justify-between items-center">
+                        <span class="text-xs font-bold text-law-navy uppercase">Money Suit</span>
+                        <i class="fa-solid fa-arrow-right text-law-gold"></i>
+                    </div>
+                </div>
+
+                <div class="case-card bg-white p-8 shadow-md border-t-4 border-law-navy cursor-pointer land group" onclick="openVerdict('land')">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 text-xs font-bold uppercase tracking-wide">Case #3321</span>
+                        <span class="text-law-navy font-bold text-xs uppercase">Nov 2025</span>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">Rahman vs. State</h3>
+                    <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                        Land mutation appeal in Gazipur District Court. Secured title deed correction for 5 acres of commercial land.
+                    </p>
+                    <div class="border-t border-gray-100 pt-4 flex justify-between items-center">
+                        <span class="text-xs font-bold text-law-navy uppercase">Property Dispute</span>
+                        <i class="fa-solid fa-arrow-right text-law-gold"></i>
+                    </div>
+                </div>
+
+                <div class="case-card bg-white p-8 shadow-md border-t-4 border-law-gold cursor-pointer criminal group" onclick="openVerdict('bail')">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 text-xs font-bold uppercase tracking-wide">Case #5100</span>
+                        <span class="text-law-navy font-bold text-xs uppercase">Oct 2025</span>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">Anticipatory Bail</h3>
+                    <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                        Secured permanent bail from the High Court Division for a client wrongfully accused under the Digital Security Act.
+                    </p>
+                    <div class="border-t border-gray-100 pt-4 flex justify-between items-center">
+                        <span class="text-xs font-bold text-law-navy uppercase">Cyber Crime</span>
+                        <i class="fa-solid fa-arrow-right text-law-gold"></i>
+                    </div>
+                </div>
+
+                <div class="case-card bg-white p-8 shadow-md border-t-4 border-law-navy cursor-pointer corporate group" onclick="openVerdict('ip')">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 text-xs font-bold uppercase tracking-wide">Case #2298</span>
+                        <span class="text-law-navy font-bold text-xs uppercase">Sep 2025</span>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">Trademark Violation</h3>
+                    <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                        Defended a local FMCG brand against a copyright infringement suit. Case dismissed with costs awarded.
+                    </p>
+                    <div class="border-t border-gray-100 pt-4 flex justify-between items-center">
+                        <span class="text-xs font-bold text-law-navy uppercase">Intellectual Property</span>
+                        <i class="fa-solid fa-arrow-right text-law-gold"></i>
+                    </div>
+                </div>
+
+                <div class="case-card bg-white p-8 shadow-md border-t-4 border-law-gold cursor-pointer land group" onclick="openVerdict('eviction')">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 text-xs font-bold uppercase tracking-wide">Case #1102</span>
+                        <span class="text-law-navy font-bold text-xs uppercase">Aug 2025</span>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">Eviction Stay Order</h3>
+                    <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                        Obtained an immediate stay order against an illegal eviction notice for a commercial building in Motijheel.
+                    </p>
+                    <div class="border-t border-gray-100 pt-4 flex justify-between items-center">
+                        <span class="text-xs font-bold text-law-navy uppercase">Tenancy Law</span>
+                        <i class="fa-solid fa-arrow-right text-law-gold"></i>
+                    </div>
+                </div>
+
+                <div class="case-card bg-white p-8 shadow-md border-t-4 border-law-navy cursor-pointer criminal group" onclick="openVerdict('cheque')">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 text-xs font-bold uppercase tracking-wide">Case #3344</span>
+                        <span class="text-law-navy font-bold text-xs uppercase">July 2025</span>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-3 group-hover:text-law-gold transition">Cheque Dishonour</h3>
+                    <p class="text-gray-600 text-sm mb-6 line-clamp-3">
+                        Successfully negotiated an out-of-court settlement for a 50 Lakh BDT cheque dishonour case (NI Act).
+                    </p>
+                    <div class="border-t border-gray-100 pt-4 flex justify-between items-center">
+                        <span class="text-xs font-bold text-law-navy uppercase">Negotiable Instrument</span>
+                        <i class="fa-solid fa-arrow-right text-law-gold"></i>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="#" class="inline-block border-b-2 border-law-navy pb-1 text-law-navy font-bold uppercase text-sm hover:text-law-gold hover:border-law-gold transition">View Archive (1998-2024)</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 bg-law-gold opacity-20 rounded-full"></div>
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=800" class="rounded shadow-2xl relative z-10 border-8 border-white">
+            </div>
+            <div>
+                <span class="text-law-gold font-bold uppercase tracking-[0.2em] text-sm">Case Study of the Year</span>
+                <h2 class="text-4xl font-serif font-bold text-law-navy mt-4 mb-6">The 100 Crore Merger</h2>
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    Justice Chambers acted as the sole legal counsel for the acquisition of a leading Bangladeshi fintech startup by a global conglomerate.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-law-navy text-law-gold flex items-center justify-center rounded-sm shrink-0 font-serif font-bold text-xl">01</div>
+                        <div>
+                            <h4 class="font-bold text-law-navy">Due Diligence</h4>
+                            <p class="text-sm text-gray-500">Audited 5 years of financial and legal compliance records.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-law-navy text-law-gold flex items-center justify-center rounded-sm shrink-0 font-serif font-bold text-xl">02</div>
+                        <div>
+                            <h4 class="font-bold text-law-navy">Regulatory Approval</h4>
+                            <p class="text-sm text-gray-500">Secured permissions from Bangladesh Bank and BIDA in record time.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-law-navy text-law-gold flex items-center justify-center rounded-sm shrink-0 font-serif font-bold text-xl">03</div>
+                        <div>
+                            <h4 class="font-bold text-law-navy">Closing</h4>
+                            <p class="text-sm text-gray-500">Drafted and executed the Share Purchase Agreement (SPA).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-navy text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-serif font-bold mb-12">Client Testimonials</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white/5 p-8 border border-white/10 rounded-sm">
+                    <div class="flex text-law-gold text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Barrister Rafiqul is a brilliant strategist. He turned a losing land dispute case into a win within 6 months. Highly recommended."</p>
+                    <p class="font-bold font-serif text-white">M. Rahman</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Land Owner, Savar</p>
+                </div>
+                <div class="bg-white/5 p-8 border border-white/10 rounded-sm">
+                    <div class="flex text-law-gold text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Our company relies on Justice Chambers for all labor law issues. Their advice is always practical and compliant with BD laws."</p>
+                    <p class="font-bold font-serif text-white">S. Khan</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">HR Director, TexCo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-gold text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/gplay.png')] opacity-20"></div>
+        <div class="max-w-3xl mx-auto relative z-10">
+            <h2 class="text-4xl font-serif font-bold text-law-navy mb-6">Do You Have a Case?</h2>
+            <p class="text-law-navy font-bold text-lg mb-10">
+                Every case is unique. Let us review your documents and provide a preliminary assessment.
+            </p>
+            <a href="contact.html" class="inline-block bg-law-navy text-white px-12 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-law-navy transition shadow-2xl">
+                Start Consultation
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-law-navy text-white pt-20 pb-10 px-6 border-t-4 border-law-gold">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-gavel text-3xl text-law-gold"></i>
+                    <h1 class="font-serif text-xl font-bold leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Advocates & Barristers at the Supreme Court of Bangladesh. Delivering justice with integrity since 1998.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Practice Areas</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Corporate Law</a></li>
+                    <li><a href="#" class="hover:text-white transition">Criminal Defense</a></li>
+                    <li><a href="#" class="hover:text-white transition">Family & Divorce</a></li>
+                    <li><a href="#" class="hover:text-white transition">Land & Property</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About The Firm</a></li>
+                    <li><a href="attorneys.html" class="hover:text-white transition">Our Attorneys</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-law-gold"></i>
+                        <span>House 12, Road 5, Block B,<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-law-gold"></i>
+                        <span>+880 1700 000 000</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Justice Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="verdict-modal" class="hidden fixed inset-0 bg-law-navy/90 z-[60] items-center justify-center p-4 backdrop-blur-sm" onclick="closeVerdict()">
+        <div class="bg-white max-w-2xl w-full p-8 relative shadow-2xl rounded-sm" onclick="event.stopPropagation()">
+            <button onclick="closeVerdict()" class="absolute top-4 right-4 text-gray-400 hover:text-red-600"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="border-b border-gray-200 pb-4 mb-6">
+                <span id="modal-court" class="text-xs font-bold uppercase text-gray-500 tracking-widest">High Court Division</span>
+                <h2 id="modal-title" class="text-3xl font-serif font-bold text-law-navy mt-1">Case Title</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                    <p class="text-xs font-bold uppercase text-law-gold">Case No.</p>
+                    <p id="modal-no" class="font-bold text-gray-800">4509/2025</p>
+                </div>
+                <div>
+                    <p class="text-xs font-bold uppercase text-law-gold">Outcome</p>
+                    <p id="modal-outcome" class="font-bold text-green-700">Decree for Plaintiff</p>
+                </div>
+            </div>
+            <h4 class="font-bold text-law-navy mb-2">Case Summary</h4>
+            <p id="modal-summary" class="text-gray-600 text-sm leading-relaxed mb-8">
+                Full details of the judgment...
+            </p>
+            <div class="flex justify-between items-center bg-gray-50 p-4 border border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-law-navy text-white flex items-center justify-center rounded-full font-serif font-bold">RI</div>
+                    <div>
+                        <p class="text-xs font-bold uppercase text-gray-500">Lead Counsel</p>
+                        <p class="font-bold text-law-navy text-sm">Barrister Rafiqul Islam</p>
+                    </div>
+                </div>
+                <a href="contact.html" class="text-law-gold font-bold text-xs uppercase hover:underline">Consult Similar Case</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    const updateCount = () => {
+                        const current = +entry.target.innerText;
+                        const inc = target / 100;
+                        if(current < target) {
+                            entry.target.innerText = Math.ceil(current + inc);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            entry.target.innerText = target + "+";
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+        counters.forEach(c => observer.observe(c));
+
+        // 2. Filter Logic
+        function filterCases(cat) {
+            // Buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-law-navy', 'text-white', 'border-law-navy');
+                btn.classList.add('text-law-navy', 'border-law-navy');
+            });
+            event.target.classList.add('active', 'bg-law-navy', 'text-white');
+
+            // Cards
+            const cards = document.querySelectorAll('.case-card');
+            cards.forEach(card => {
+                if(cat === 'all' || card.classList.contains(cat)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Modal Logic
+        const caseData = {
+            bank: { title: "City Bank vs. Defaulter", court: "High Court Division (Appellate)", no: "Civil Appeal 4509/2025", outcome: "Decree for Plaintiff (Bank)", summary: "The High Court upheld the decision of the Artha Rin Adalat, ordering the immediate auction of mortgaged properties to recover the outstanding loan amount of 25 Crore BDT. The defense's plea regarding interest calculation was dismissed." },
+            land: { title: "Rahman vs. State", court: "Gazipur District Judge Court", no: "Land Dispute 3321/2025", outcome: "Mutation Order Upheld", summary: "We successfully argued against a fraudulent power of attorney used to mutate land records. The court ordered the AC (Land) to correct the record of rights (Khatian) immediately in favor of our client." },
+            bail: { title: "Anticipatory Bail Petition", court: "High Court Division", no: "Criminal Misc 5100/2025", outcome: "Permanent Bail Granted", summary: "In a case filed under the Digital Security Act, we secured anticipatory bail for our client by proving that the allegations were politically motivated and lacked prima facie evidence." },
+            ip: { title: "Trademark Violation", court: "District Judge Court, Dhaka", no: "Title Suit 2298/2025", outcome: "Injunction Granted", summary: "We obtained a temporary injunction preventing a competitor from using packaging deceptively similar to our client's brand. The court recognized the potential for consumer confusion." },
+            eviction: { title: "Commercial Eviction", court: "Small Causes Court, Dhaka", no: "SCC Suit 1102/2025", outcome: "Stay Order Granted", summary: "Representing the tenant, we secured a stay order against an illegal eviction notice served without the mandatory 6-month notice period required under the Premises Rent Control Act." },
+            cheque: { title: "Cheque Dishonour", court: "Metropolitan Magistrate Court", no: "CR Case 3344/2025", outcome: "Settled Out of Court", summary: "After issuing a legal notice under Section 138 of the NI Act, the opposing party agreed to pay the full amount of 50 Lakh BDT plus legal fees to avoid criminal prosecution." }
+        };
+
+        function openVerdict(id) {
+            const data = caseData[id];
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-court').innerText = data.court;
+            document.getElementById('modal-no').innerText = data.no;
+            document.getElementById('modal-outcome').innerText = data.outcome;
+            document.getElementById('modal-summary').innerText = data.summary;
+            
+            document.getElementById('verdict-modal').classList.remove('hidden');
+            document.getElementById('verdict-modal').classList.add('flex');
+        }
+
+        function closeVerdict() {
+            document.getElementById('verdict-modal').classList.add('hidden');
+            document.getElementById('verdict-modal').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

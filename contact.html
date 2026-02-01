@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Justice Chambers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        law: {
+                            navy: '#0f172a',
+                            gold: '#d4af37',
+                            goldlight: '#f3e5ab',
+                            cream: '#fdfbf7',
+                            gray: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .form-input:focus { border-color: #d4af37; box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1); outline: none; }
+        
+        /* Map Grayscale */
+        .map-frame { filter: grayscale(100%) contrast(1.2); transition: filter 0.3s; }
+        .map-frame:hover { filter: grayscale(0%); }
+
+        /* Calendar Selection */
+        .time-slot.selected { background-color: #0f172a; color: #d4af37; border-color: #0f172a; }
+    </style>
+</head>
+<body class="font-sans text-law-gray bg-law-cream antialiased">
+
+    <nav class="sticky top-0 z-50 bg-law-navy text-white shadow-xl transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 border-2 border-law-gold flex items-center justify-center rounded-sm group-hover:bg-law-gold transition duration-500">
+                    <i class="fa-solid fa-gavel text-2xl text-law-gold group-hover:text-law-navy transition duration-500"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-2xl font-bold tracking-wider leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </div>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-widest uppercase">
+                <li><a href="index.html" class="hover:text-law-gold transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-law-gold transition">The Firm</a></li>
+                <li><a href="attorneys.html" class="hover:text-law-gold transition">Attorneys</a></li>
+                <li><a href="practice.html" class="hover:text-law-gold transition">Practice Areas</a></li>
+                <li><a href="results.html" class="hover:text-law-gold transition">Verdicts</a></li>
+                <li><a href="resources.html" class="hover:text-law-gold transition">Resources</a></li>
+                <li><a href="contact.html" class="text-law-gold border-b-2 border-law-gold pb-1">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="hidden lg:block border border-law-gold text-law-gold px-6 py-3 font-serif italic hover:bg-law-gold hover:text-law-navy transition duration-300">
+                Book Consultation
+            </a>
+            <button class="lg:hidden text-2xl text-law-gold"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-24 px-6 bg-law-navy text-center border-b-8 border-law-gold">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/dark-leather.png')]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="text-law-gold font-bold uppercase tracking-[0.3em] text-sm block mb-6">Attorney-Client Privilege</span>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+                Confidential <br> <span class="italic text-law-gold">Consultation.</span>
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+                Your legal matters are sensitive. We provide a secure environment to discuss your case. All communications are strictly confidential.
+            </p>
+        </div>
+    </header>
+
+    <div class="bg-red-900 text-white py-4 px-6 border-b border-red-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-white text-red-900 rounded-full flex items-center justify-center text-xl animate-pulse">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                    <p class="font-bold uppercase tracking-widest text-sm text-red-200">Emergency Bail Hotline</p>
+                    <p class="font-serif font-bold text-xl">For Arrest & Custody Matters Only</p>
+                </div>
+            </div>
+            <a href="tel:+8801700000000" class="bg-white text-red-900 px-8 py-3 font-bold uppercase tracking-widest hover:bg-red-100 transition shadow-lg">
+                Call +880 1700 000 000
+            </a>
+        </div>
+    </div>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+            
+            <div class="space-y-12">
+                <div>
+                    <h3 class="text-3xl font-serif font-bold text-law-navy mb-8">Chamber Address</h3>
+                    <div class="flex items-start gap-6 mb-8">
+                        <div class="w-12 h-12 border border-law-gold flex items-center justify-center text-law-gold text-xl shrink-0 rounded-sm">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-law-navy text-lg">Banani Office (HQ)</h4>
+                            <p class="text-gray-600 mt-2 leading-relaxed">
+                                House 12, Road 5, Block B,<br>
+                                Banani, Dhaka 1213.<br>
+                                (Near Banani Super Market)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6 mb-8">
+                        <div class="w-12 h-12 border border-law-gold flex items-center justify-center text-law-gold text-xl shrink-0 rounded-sm">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-law-navy text-lg">Chamber Hours</h4>
+                            <p class="text-gray-600 mt-2 leading-relaxed">
+                                Sunday - Thursday: 10:00 AM - 8:00 PM<br>
+                                Friday & Saturday: Closed (Appt. Only)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="w-12 h-12 border border-law-gold flex items-center justify-center text-law-gold text-xl shrink-0 rounded-sm">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-law-navy text-lg">General Inquiry</h4>
+                            <p class="text-gray-600 mt-2 leading-relaxed">
+                                info@justicechambers.bd<br>
+                                clerks@justicechambers.bd
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-80 w-full bg-gray-200 border-4 border-law-cream shadow-lg overflow-hidden">
+                    <iframe src="https://googleusercontent.com/maps_content/0" width="100%" height="100%" style="border:0;" class="map-frame" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="flex gap-4">
+                    <span class="px-3 py-1 bg-gray-100 text-xs font-bold text-gray-500 uppercase">Valet Parking Available</span>
+                    <span class="px-3 py-1 bg-gray-100 text-xs font-bold text-gray-500 uppercase">Wheelchair Access</span>
+                </div>
+            </div>
+
+            <div class="bg-law-cream p-10 border border-gray-200 shadow-2xl relative">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-law-navy via-law-gold to-law-navy"></div>
+                
+                <h3 class="text-2xl font-serif font-bold text-law-navy mb-2">Schedule Appointment</h3>
+                <p class="text-gray-500 text-sm mb-8">Fill the form to book a slot with a Senior Associate.</p>
+
+                <form id="contactForm" onsubmit="submitForm(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-law-gray mb-2">Full Name</label>
+                            <input type="text" required class="form-input w-full p-4 border border-gray-300 bg-white text-law-navy placeholder-gray-400" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest text-law-gray mb-2">Phone</label>
+                            <input type="text" required class="form-input w-full p-4 border border-gray-300 bg-white text-law-navy placeholder-gray-400" placeholder="+880 1XXX...">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-law-gray mb-2">Case Category</label>
+                        <select class="form-input w-full p-4 border border-gray-300 bg-white text-law-navy">
+                            <option>Corporate / Business</option>
+                            <option>Criminal Defense</option>
+                            <option>Family / Divorce</option>
+                            <option>Land / Property</option>
+                            <option>Writ / High Court</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-law-gray mb-2">Select Time Slot</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="time-slot border border-gray-300 bg-white py-3 text-center text-sm font-bold cursor-pointer hover:border-law-gold transition" onclick="selectSlot(this)">10:00 AM</div>
+                            <div class="time-slot border border-gray-300 bg-white py-3 text-center text-sm font-bold cursor-pointer hover:border-law-gold transition" onclick="selectSlot(this)">12:00 PM</div>
+                            <div class="time-slot border border-gray-300 bg-white py-3 text-center text-sm font-bold cursor-pointer hover:border-law-gold transition" onclick="selectSlot(this)">03:00 PM</div>
+                            <div class="time-slot border border-gray-300 bg-white py-3 text-center text-sm font-bold cursor-pointer hover:border-law-gold transition" onclick="selectSlot(this)">05:00 PM</div>
+                            <div class="time-slot border border-gray-300 bg-gray-100 text-gray-400 py-3 text-center text-sm font-bold cursor-not-allowed">07:00 PM</div>
+                            <div class="time-slot border border-gray-300 bg-white py-3 text-center text-sm font-bold cursor-pointer hover:border-law-gold transition" onclick="selectSlot(this)">08:00 PM</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-law-gray mb-2">Brief Description</label>
+                        <textarea rows="4" class="form-input w-full p-4 border border-gray-300 bg-white text-law-navy placeholder-gray-400" placeholder="Please describe your legal issue..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-law-navy text-white py-4 font-bold uppercase tracking-widest hover:bg-law-gold hover:text-law-navy transition duration-300 shadow-lg">
+                        Confirm Request
+                    </button>
+                    
+                    <p class="text-center text-xs text-gray-400 mt-4">
+                        * Consultation fees apply. ৳2000 for initial 30 min session.
+                    </p>
+                </form>
+
+                <div id="successMsg" class="hidden absolute inset-0 bg-white z-20 flex-col items-center justify-center text-center p-8">
+                    <i class="fa-solid fa-scale-balanced text-6xl text-law-gold mb-6 animate-bounce"></i>
+                    <h3 class="text-2xl font-serif font-bold text-law-navy mb-2">Request Received</h3>
+                    <p class="text-gray-600 mb-8 max-w-xs mx-auto">Our clerks will contact you shortly to confirm your appointment time.</p>
+                    <button onclick="location.reload()" class="border-b border-law-navy text-law-navy font-bold uppercase text-xs pb-1">Book Another</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-navy text-white">
+        <div class="max-w-3xl mx-auto space-y-6">
+            <h2 class="text-3xl font-serif font-bold text-center mb-12 text-law-gold">Before You Visit</h2>
+            
+            <details class="group border border-gray-700 p-6 rounded bg-law-navy hover:bg-gray-800 transition cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-white">
+                    What documents should I bring?
+                    <i class="fa-solid fa-chevron-down text-sm text-law-gold transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-gray-300 mt-4 leading-relaxed pl-4 border-l-2 border-law-gold">Please bring all relevant deeds, contracts, court orders, and ID cards (NID/Passport). Organized paperwork helps us assess your case faster.</p>
+            </details>
+
+            <details class="group border border-gray-700 p-6 rounded bg-law-navy hover:bg-gray-800 transition cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-white">
+                    What are your consultation fees?
+                    <i class="fa-solid fa-chevron-down text-sm text-law-gold transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-gray-300 mt-4 leading-relaxed pl-4 border-l-2 border-law-gold">Standard consultation is ৳2000 for 30 minutes with an Associate, and ৳5000 with a Partner. Fees are adjustable for Pro Bono cases.</p>
+            </details>
+
+            <details class="group border border-gray-700 p-6 rounded bg-law-navy hover:bg-gray-800 transition cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-white">
+                    Is my information confidential?
+                    <i class="fa-solid fa-chevron-down text-sm text-law-gold transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-gray-300 mt-4 leading-relaxed pl-4 border-l-2 border-law-gold">Absolutely. Attorney-Client Privilege applies from the moment you contact us, even if you do not hire us.</p>
+            </details>
+        </div>
+    </section>
+
+    <footer class="bg-law-navy text-white pt-20 pb-10 px-6 border-t-4 border-law-gold">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-gavel text-3xl text-law-gold"></i>
+                    <h1 class="font-serif text-xl font-bold leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Advocates & Barristers at the Supreme Court of Bangladesh. Delivering justice with integrity since 1998.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 border border-gray-600 flex items-center justify-center rounded-full hover:bg-law-gold hover:text-law-navy transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 border border-gray-600 flex items-center justify-center rounded-full hover:bg-law-gold hover:text-law-navy transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Practice Areas</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Corporate Law</a></li>
+                    <li><a href="#" class="hover:text-white transition">Criminal Defense</a></li>
+                    <li><a href="#" class="hover:text-white transition">Family & Divorce</a></li>
+                    <li><a href="#" class="hover:text-white transition">Land & Property</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About The Firm</a></li>
+                    <li><a href="attorneys.html" class="hover:text-white transition">Our Attorneys</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-law-gold"></i>
+                        <span>House 12, Road 5, Block B,<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-law-gold"></i>
+                        <span>+880 1700 000 000</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Justice Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Slot Selection
+        function selectSlot(element) {
+            // Remove active class from all
+            document.querySelectorAll('.time-slot').forEach(el => {
+                el.classList.remove('selected');
+            });
+            // Add to clicked
+            if(!element.classList.contains('cursor-not-allowed')) {
+                element.classList.add('selected');
+            }
+        }
+
+        // 2. Form Submission
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Processing...";
+            btn.classList.add('opacity-75');
+            
+            setTimeout(() => {
+                document.getElementById('contactForm').classList.add('opacity-0');
+                setTimeout(() => {
+                    document.getElementById('successMsg').classList.remove('hidden');
+                    document.getElementById('successMsg').classList.add('flex');
+                }, 300);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

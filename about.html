@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About The Firm | Justice Chambers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        law: {
+                            navy: '#0f172a',
+                            gold: '#d4af37',
+                            goldlight: '#f3e5ab',
+                            cream: '#fdfbf7',
+                            gray: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Timeline Animations */
+        .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #e2e8f0; transform: translateX(-50%); z-index: 0; }
+        .timeline-dot { transition: all 0.5s ease; }
+        .timeline-dot.active { background-color: #d4af37; border-color: #d4af37; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
+        .timeline-content { opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+        .timeline-content.visible { opacity: 1; transform: translateY(0); }
+
+        /* Lightbox */
+        #lightbox { transition: opacity 0.3s ease; }
+        #lightbox.hidden { opacity: 0; pointer-events: none; }
+        #lightbox.flex { opacity: 1; pointer-events: auto; }
+    </style>
+</head>
+<body class="font-sans text-law-gray bg-law-cream antialiased">
+
+    <nav class="sticky top-0 z-50 bg-law-navy text-white shadow-xl transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 border-2 border-law-gold flex items-center justify-center rounded-sm group-hover:bg-law-gold transition duration-500">
+                    <i class="fa-solid fa-gavel text-2xl text-law-gold group-hover:text-law-navy transition duration-500"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-2xl font-bold tracking-wider leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </div>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-widest uppercase">
+                <li><a href="index.html" class="hover:text-law-gold transition">Home</a></li>
+                <li><a href="about.html" class="text-law-gold border-b-2 border-law-gold pb-1">The Firm</a></li>
+                <li><a href="attorneys.html" class="hover:text-law-gold transition">Attorneys</a></li>
+                <li><a href="practice.html" class="hover:text-law-gold transition">Practice Areas</a></li>
+                <li><a href="results.html" class="hover:text-law-gold transition">Verdicts</a></li>
+                <li><a href="resources.html" class="hover:text-law-gold transition">Resources</a></li>
+                <li><a href="contact.html" class="hover:text-law-gold transition">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="hidden lg:block border border-law-gold text-law-gold px-6 py-3 font-serif italic hover:bg-law-gold hover:text-law-navy transition duration-300">
+                Book Consultation
+            </a>
+            <button class="lg:hidden text-2xl text-law-gold"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <header class="relative py-32 px-6 bg-law-navy text-center border-b-8 border-law-gold">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')]"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="text-law-gold font-bold uppercase tracking-[0.3em] text-sm block mb-6">Est. 1998</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-8 leading-tight">
+                A Legacy of <br> <span class="italic text-law-gold">Legal Excellence.</span>
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+                Justice Chambers was founded on a simple principle: tough representation for complex problems. Today, we are one of Bangladesh's most respected firms for corporate and civil litigation.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-serif font-bold text-law-navy">Our History</h2>
+                <div class="w-24 h-1 bg-law-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="relative space-y-12 md:space-y-24">
+                <div class="timeline-line hidden md:block"></div>
+
+                <div class="relative grid md:grid-cols-2 gap-12 items-center timeline-block">
+                    <div class="md:text-right timeline-content">
+                        <span class="text-6xl font-serif font-bold text-gray-200 absolute -top-8 right-0 -z-10">1998</span>
+                        <h3 class="text-2xl font-serif font-bold text-law-navy">The Foundation</h3>
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            Barrister Rafiqul Islam establishes the chamber in a small office near the Old High Court building, focusing on criminal defense.
+                        </p>
+                    </div>
+                    <div class="timeline-dot w-6 h-6 bg-white border-4 border-gray-300 rounded-full absolute left-1/2 -translate-x-1/2 hidden md:block"></div>
+                    <div class="timeline-content">
+                        <img src="https://images.unsplash.com/photo-1589578527966-fd7105697a16?q=80&w=600" class="rounded shadow-lg grayscale hover:grayscale-0 transition duration-500 border-4 border-white">
+                    </div>
+                </div>
+
+                <div class="relative grid md:grid-cols-2 gap-12 items-center timeline-block">
+                    <div class="md:order-2 timeline-content">
+                        <span class="text-6xl font-serif font-bold text-gray-200 absolute -top-8 left-0 -z-10">2005</span>
+                        <h3 class="text-2xl font-serif font-bold text-law-navy">Supreme Court Enlistment</h3>
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            The firm gains permission to practice in the Appellate Division. We secure landmark verdicts in land dispute cases in Gazipur and Savar.
+                        </p>
+                    </div>
+                    <div class="timeline-dot w-6 h-6 bg-white border-4 border-gray-300 rounded-full absolute left-1/2 -translate-x-1/2 hidden md:block"></div>
+                    <div class="timeline-content md:order-1 md:text-right">
+                        <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=600" class="rounded shadow-lg grayscale hover:grayscale-0 transition duration-500 border-4 border-white inline-block">
+                    </div>
+                </div>
+
+                <div class="relative grid md:grid-cols-2 gap-12 items-center timeline-block">
+                    <div class="md:text-right timeline-content">
+                        <span class="text-6xl font-serif font-bold text-gray-200 absolute -top-8 right-0 -z-10">2012</span>
+                        <h3 class="text-2xl font-serif font-bold text-law-navy">Corporate Wing</h3>
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            Recognizing the boom in the RMG sector, we open a dedicated Corporate Wing to handle compliance, labor law, and international contracts.
+                        </p>
+                    </div>
+                    <div class="timeline-dot w-6 h-6 bg-white border-4 border-gray-300 rounded-full absolute left-1/2 -translate-x-1/2 hidden md:block"></div>
+                    <div class="timeline-content">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600" class="rounded shadow-lg grayscale hover:grayscale-0 transition duration-500 border-4 border-white">
+                    </div>
+                </div>
+
+                <div class="relative grid md:grid-cols-2 gap-12 items-center timeline-block">
+                    <div class="md:order-2 timeline-content">
+                        <span class="text-6xl font-serif font-bold text-gray-200 absolute -top-8 left-0 -z-10">2024</span>
+                        <h3 class="text-2xl font-serif font-bold text-law-navy">The New HQ</h3>
+                        <p class="text-gray-600 mt-4 leading-relaxed">
+                            Justice Chambers moves to its current state-of-the-art facility in Banani, housing 40+ associates and a dedicated legal research library.
+                        </p>
+                    </div>
+                    <div class="timeline-dot w-6 h-6 bg-white border-4 border-gray-300 rounded-full absolute left-1/2 -translate-x-1/2 hidden md:block"></div>
+                    <div class="timeline-content md:order-1 md:text-right">
+                        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=600" class="rounded shadow-lg grayscale hover:grayscale-0 transition duration-500 border-4 border-white inline-block">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-navy text-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+            <div class="border border-law-gold p-10 relative">
+                <div class="absolute -top-4 -left-4 w-12 h-12 bg-law-navy border border-law-gold flex items-center justify-center">
+                    <i class="fa-solid fa-scale-balanced text-xl text-law-gold"></i>
+                </div>
+                <h3 class="text-3xl font-serif font-bold mb-6 text-law-gold">Our Mission</h3>
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    To provide the people and businesses of Bangladesh with legal representation that is ethical, aggressive, and effective. We believe that justice should not be delayed, and we fight tirelessly to expedite the legal process for our clients.
+                </p>
+            </div>
+            <div class="border border-law-gold p-10 relative">
+                <div class="absolute -top-4 -left-4 w-12 h-12 bg-law-navy border border-law-gold flex items-center justify-center">
+                    <i class="fa-solid fa-eye text-xl text-law-gold"></i>
+                </div>
+                <h3 class="text-3xl font-serif font-bold mb-6 text-law-gold">Our Vision</h3>
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    To be recognized as the gold standard of legal practice in South Asia. We aim to modernize the Bangladeshi legal landscape by integrating technology with traditional jurisprudence.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-law-gold font-bold uppercase tracking-[0.2em] text-sm">Leadership</span>
+                <h2 class="text-4xl font-serif font-bold text-law-navy mt-4">The Founding Partners</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white shadow-xl group cursor-pointer relative overflow-hidden">
+                    <div class="h-[450px]">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-law-navy/90 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition duration-500">
+                        <h4 class="font-serif text-xl font-bold text-law-gold">Barrister Rafiqul Islam</h4>
+                        <p class="text-xs uppercase tracking-widest mb-4">Managing Partner</p>
+                        <p class="text-sm text-gray-300 mb-4">Called to the Bar at Lincoln's Inn. 25 years experience in Criminal & Constitutional Law.</p>
+                        <a href="attorneys.html" class="text-law-gold text-xs font-bold uppercase border-b border-law-gold">View Full Profile</a>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-white p-4 border-t border-gray-200 group-hover:opacity-0 transition">
+                        <h4 class="font-serif text-xl font-bold text-law-navy">Barrister Rafiqul Islam</h4>
+                        <p class="text-xs uppercase tracking-widest text-gray-500">Managing Partner</p>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-xl group cursor-pointer relative overflow-hidden">
+                    <div class="h-[450px]">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-law-navy/90 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition duration-500">
+                        <h4 class="font-serif text-xl font-bold text-law-gold">Advocate Salma Khatun</h4>
+                        <p class="text-xs uppercase tracking-widest mb-4">Senior Partner</p>
+                        <p class="text-sm text-gray-300 mb-4">LL.M from University of Dhaka. Specialist in Family Law and Women's Rights advocacy.</p>
+                        <a href="attorneys.html" class="text-law-gold text-xs font-bold uppercase border-b border-law-gold">View Full Profile</a>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-white p-4 border-t border-gray-200 group-hover:opacity-0 transition">
+                        <h4 class="font-serif text-xl font-bold text-law-navy">Advocate Salma Khatun</h4>
+                        <p class="text-xs uppercase tracking-widest text-gray-500">Senior Partner</p>
+                    </div>
+                </div>
+
+                <div class="bg-white shadow-xl group cursor-pointer relative overflow-hidden">
+                    <div class="h-[450px]">
+                        <img src="https://randomuser.me/api/portraits/men/86.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-law-navy/90 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition duration-500">
+                        <h4 class="font-serif text-xl font-bold text-law-gold">Barrister Kamal Hossain</h4>
+                        <p class="text-xs uppercase tracking-widest mb-4">Partner, Corporate</p>
+                        <p class="text-sm text-gray-300 mb-4">Expert in Banking Law and Mergers & Acquisitions. Advisor to 3 major BD banks.</p>
+                        <a href="attorneys.html" class="text-law-gold text-xs font-bold uppercase border-b border-law-gold">View Full Profile</a>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-white p-4 border-t border-gray-200 group-hover:opacity-0 transition">
+                        <h4 class="font-serif text-xl font-bold text-law-navy">Barrister Kamal Hossain</h4>
+                        <p class="text-xs uppercase tracking-widest text-gray-500">Partner, Corporate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white border-y border-gray-200">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-serif font-bold text-law-navy">Our Principles</h2>
+        </div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
+            <div class="text-center p-6 border border-gray-100 hover:shadow-lg transition">
+                <i class="fa-solid fa-shield-halved text-4xl text-law-navy mb-4"></i>
+                <h4 class="font-serif text-xl font-bold mb-2">Integrity</h4>
+                <p class="text-sm text-gray-500">We uphold the highest ethical standards of the Bangladesh Bar Council.</p>
+            </div>
+            <div class="text-center p-6 border border-gray-100 hover:shadow-lg transition">
+                <i class="fa-solid fa-hourglass-half text-4xl text-law-navy mb-4"></i>
+                <h4 class="font-serif text-xl font-bold mb-2">Diligence</h4>
+                <p class="text-sm text-gray-500">We leave no stone unturned in research and case preparation.</p>
+            </div>
+            <div class="text-center p-6 border border-gray-100 hover:shadow-lg transition">
+                <i class="fa-solid fa-user-shield text-4xl text-law-navy mb-4"></i>
+                <h4 class="font-serif text-xl font-bold mb-2">Confidentiality</h4>
+                <p class="text-sm text-gray-500">Your secrets are safe. We maintain strict attorney-client privilege.</p>
+            </div>
+            <div class="text-center p-6 border border-gray-100 hover:shadow-lg transition">
+                <i class="fa-solid fa-dove text-4xl text-law-navy mb-4"></i>
+                <h4 class="font-serif text-xl font-bold mb-2">Empathy</h4>
+                <p class="text-sm text-gray-500">We understand the human cost of litigation and guide you with care.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-law-cream">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-8">Registered & Affiliated With</p>
+            <div class="flex flex-wrap justify-center gap-12 grayscale opacity-70">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced text-3xl"></i>
+                    <span class="font-serif font-bold text-xl">Bangladesh Bar Council</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-gavel text-3xl"></i>
+                    <span class="font-serif font-bold text-xl">Supreme Court Bar</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns text-3xl"></i>
+                    <span class="font-serif font-bold text-xl">Dhaka Taxes Bar</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-3xl"></i>
+                    <span class="font-serif font-bold text-xl">Intl. Bar Association</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-serif font-bold text-law-navy">Inside The Chambers</h2>
+                    <p class="text-gray-500 mt-2">Our headquarters in Banani, Dhaka.</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[600px]">
+                <div class="col-span-2 row-span-2 relative group overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="relative group overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1577415124269-fc1140a69e91?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="col-span-2 relative group overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-law-navy text-white">
+        <div class="max-w-5xl mx-auto text-center">
+            <i class="fa-solid fa-hand-holding-heart text-5xl text-law-gold mb-6"></i>
+            <h2 class="text-4xl font-serif font-bold mb-6">Commitment to Community</h2>
+            <p class="text-gray-300 text-lg leading-relaxed mb-10">
+                Justice should not be a privilege for the wealthy. Through our Pro Bono Wing, we provide free legal aid to garment workers and underprivileged families in Dhaka. We partner with local NGOs to ensure equal access to the law.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8 border-t border-gray-700 pt-8">
+                <div>
+                    <p class="text-3xl font-bold text-law-gold mb-1">500+</p>
+                    <p class="text-xs uppercase tracking-widest">Free Consultations</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-law-gold mb-1">৳ 5 Crore</p>
+                    <p class="text-xs uppercase tracking-widest">Compensation Recovered</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-law-gold mb-1">10</p>
+                    <p class="text-xs uppercase tracking-widest">Partner NGOs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-8">Trusted Counsel For</p>
+            <div class="flex flex-wrap justify-center gap-12 font-serif text-xl font-bold text-law-navy opacity-60">
+                <span>BASHUNDHARA GROUP</span>
+                <span>SQUARE PHARMA</span>
+                <span>CITY BANK</span>
+                <span>RUNNER MOTORS</span>
+                <span>BAT BANGLADESH</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-law-navy text-white pt-20 pb-10 px-6 border-t-4 border-law-gold">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <i class="fa-solid fa-gavel text-3xl text-law-gold"></i>
+                    <h1 class="font-serif text-xl font-bold leading-none">JUSTICE<br><span class="text-law-gold">CHAMBERS</span></h1>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Advocates & Barristers at the Supreme Court of Bangladesh. Delivering justice with integrity since 1998.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 border border-gray-600 flex items-center justify-center rounded-full hover:bg-law-gold hover:text-law-navy transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 border border-gray-600 flex items-center justify-center rounded-full hover:bg-law-gold hover:text-law-navy transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Practice Areas</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Corporate Law</a></li>
+                    <li><a href="#" class="hover:text-white transition">Criminal Defense</a></li>
+                    <li><a href="#" class="hover:text-white transition">Family & Divorce</a></li>
+                    <li><a href="#" class="hover:text-white transition">Land & Property</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cyber Security Act</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About The Firm</a></li>
+                    <li><a href="attorneys.html" class="hover:text-white transition">Our Attorneys</a></li>
+                    <li><a href="results.html" class="hover:text-white transition">Verdicts</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Consultation Fees</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-xl text-law-gold mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-law-gold"></i>
+                        <span>House 12, Road 5, Block B,<br>Banani, Dhaka 1213</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-law-gold"></i>
+                        <span>+880 1700 000 000</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-envelope mt-1 text-law-gold"></i>
+                        <span>info@justicechambers.bd</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Justice Chambers. All Rights Reserved.</p>
+            <p>Designed for Excellence.</p>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="hidden fixed inset-0 bg-black/95 z-[60] flex items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white hover:text-law-gold"><i class="fa-solid fa-xmark text-3xl"></i></button>
+        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] rounded border-4 border-law-gold shadow-2xl">
+    </div>
+
+    <script>
+        // 1. Timeline Scroll Animation
+        const timelineBlocks = document.querySelectorAll('.timeline-block');
+        const dots = document.querySelectorAll('.timeline-dot');
+        const contents = document.querySelectorAll('.timeline-content');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const dot = entry.target.querySelector('.timeline-dot');
+                    const content = entry.target.querySelectorAll('.timeline-content');
+                    if(dot) dot.classList.add('active');
+                    content.forEach(c => c.classList.add('visible'));
+                }
+            });
+        }, { threshold: 0.5 });
+
+        timelineBlocks.forEach(block => observer.observe(block));
+
+        // 2. Lightbox Logic
+        function openLightbox(element) {
+            const img = element.querySelector('img').src;
+            document.getElementById('lightbox-img').src = img;
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.getElementById('lightbox').classList.add('flex');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.getElementById('lightbox').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
